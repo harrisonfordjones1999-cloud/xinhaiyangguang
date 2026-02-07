@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心海阳光心灵驿站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #5B9BD5;
+            --deep-blue: #2E5A7C;
+            --light-blue: #E8F4FC;
+            --soft-blue: #B8D4E8;
+            --warm-sand: #F5F0E8;
+            --text-dark: #3A4A5A;
+            --text-light: #6B7B8B;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-blue);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(46, 90, 124, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--deep-blue);
+            transition: 0.3s;
+        }
+
+        /* Image container to crop watermark */
+        .img-crop {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-crop img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top left;
+            transform: scale(1.08);
+            transform-origin: top left;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(232, 244, 252, 0.85) 0%, rgba(184, 212, 232, 0.75) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 2.5rem;
+            line-height: 2;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--deep-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.2rem;
+            color: var(--deep-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(46, 90, 124, 0.15);
+            height: 420px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transform: scale(1.05);
+            transform-origin: center top;
+        }
+
+        .about-text h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text .highlight {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light-blue);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(46, 90, 124, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Spaces Section */
+        .spaces {
+            background: var(--white);
+        }
+
+        .spaces-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .space-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(46, 90, 124, 0.1);
+            background: var(--white);
+        }
+
+        .space-card .img-wrap {
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .space-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transform: scale(1.08);
+            transform-origin: center top;
+            display: block;
+        }
+
+        .space-info {
+            padding: 1.5rem 2rem;
+        }
+
+        .space-info h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .space-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--light-blue);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 10px 30px rgba(46, 90, 124, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transform: scale(1.08);
+            transform-origin: center top;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--soft-blue) 0%, var(--light-blue) 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .contact-item span {
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(46, 90, 124, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--soft-blue);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--deep-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(46, 90, 124, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .spaces-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">心海阳光心灵驿站</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#services">服务特色</a></li>
+                <li><a href="#spaces">空间展示</a></li>
+                <li><a href="#gallery">更多风采</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="心海阳光心灵驿站/微信图片_20260207160542_119_2.png" alt="心海阳光">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="tagline">倾听心灵 · 拥抱阳光</p>
+            <h1>心海阳光心灵驿站</h1>
+            <p>在海风轻拂的角落，寻一处心灵的栖息地<br>让时光慢下来，让心灵得到治愈</p>
+            <a href="#about" class="btn">探索更多</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <h2 class="section-title">关于我们</h2>
+            <p class="section-subtitle">一个让心灵休憩的海边驿站 · 主理人莲心</p>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="心海阳光心灵驿站/微信图片_20260207160524_117_2.png" alt="心海心理咨询室">
+                </div>
+                <div class="about-text">
+                    <h3>在心海，遇见更好的自己</h3>
+                    <p>心海阳光心灵驿站坐落于宁静的海岸线旁，是一处融合了自然美景与人文关怀的心灵疗愈空间。我们相信，每个人都需要一个可以放下疲惫、重拾内心平静的地方。</p>
+                    <p>这里有温柔的海风、治愈的阳光、舒适的空间，以及一群愿意倾听的伙伴。无论你是想要短暂逃离城市的喧嚣，还是寻求心灵的慰藉，这里都将是你温暖的港湾。</p>
+                    <p class="highlight">倾听 · 陪伴 · 成长</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <h2 class="section-title">服务特色</h2>
+            <p class="section-subtitle">为你的心灵提供全方位的呵护</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🌊</div>
+                    <h3>在线心理咨询</h3>
+                    <p>面朝大海，通过视频连线进行专业心理咨询，让海浪声带走内心的焦虑与不安。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">☕</div>
+                    <h3>心灵茶室</h3>
+                    <p>品一杯清茶，在温馨的氛围中与志同道合的朋友分享生活的点滴与感悟。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>疗愈书房</h3>
+                    <p>精选心理学、哲学、文学书籍，在阅读中找到内心的答案与力量。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spaces Section -->
+    <section class="spaces" id="spaces">
+        <div class="section-container">
+            <h2 class="section-title">空间展示</h2>
+            <p class="section-subtitle">每一处空间都经过精心设计</p>
+            <div class="spaces-grid">
+                <div class="space-card">
+                    <div class="img-wrap">
+                        <img src="心海阳光心灵驿站/微信图片_20260207160512_116_2.png" alt="复式空间">
+                    </div>
+                    <div class="space-info">
+                        <h3>海景复式空间</h3>
+                        <p>茶室、书房、咖啡角、休闲咨询室一应俱全，满足多元化需求</p>
+                    </div>
+                </div>
+                <div class="space-card">
+                    <div class="img-wrap">
+                        <img src="心海阳光心灵驿站/微信图片_20260207160533_118_2.png" alt="心灵驿站">
+                    </div>
+                    <div class="space-info">
+                        <h3>心灵驿站入口</h3>
+                        <p>推开门便是治愈的空间，沙盘游戏与书香相伴</p>
+                    </div>
+                </div>
+                <div class="space-card">
+                    <div class="img-wrap">
+                        <img src="心海阳光心灵驿站/微信图片_20260207160547_120_2.png" alt="咨询空间">
+                    </div>
+                    <div class="space-info">
+                        <h3>温馨咨询空间</h3>
+                        <p>海景落地窗前，在阳光与茶香中进行心灵对话</p>
+                    </div>
+                </div>
+                <div class="space-card">
+                    <div class="img-wrap">
+                        <img src="心海阳光心灵驿站/微信图片_20260207160553_121_2.png" alt="开放空间">
+                    </div>
+                    <div class="space-info">
+                        <h3>海边开放空间</h3>
+                        <p>书架、咖啡角、休闲区，在开阔视野中放松身心</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-container">
+            <h2 class="section-title">更多风采</h2>
+            <p class="section-subtitle">记录每一个治愈的瞬间</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="心海阳光心灵驿站/微信图片_20260207133407_113_2.jpg" alt="在线咨询">
+                </div>
+                <div class="gallery-item">
+                    <img src="心海阳光心灵驿站/微信图片_2026-02-07_160441_052.png" alt="海边咨询">
+                </div>
+                <div class="gallery-item">
+                    <img src="心海阳光心灵驿站/微信图片_20260207160610_123_2.png" alt="日式空间">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <h2 class="section-title">联系我们</h2>
+            <p class="section-subtitle">期待与你相遇</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>来这里，给心灵放个假</h3>
+                    <p>无论你是想要预约体验，还是只是想聊聊天，我们都在这里等你。每一次相遇，都是心灵的礼物。</p>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <p>海滨路 88 号 · 心海阳光心灵驿站</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <p>0898-12345678</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <p>hello@xinhaiyangguang.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>🕐</span>
+                        <p>每日 9:00 - 21:00</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>您的姓名</label>
+                            <input type="text" placeholder="请输入您的姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>联系方式</label>
+                            <input type="text" placeholder="手机号或邮箱">
+                        </div>
+                        <div class="form-group">
+                            <label>想说的话</label>
+                            <textarea placeholder="告诉我们您的需求或想法..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">发送消息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 心海阳光心灵驿站 · 倾听心灵，拥抱阳光</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('感谢您的留言，我们会尽快与您联系！');
+        });
+    </script>
+</body>
+</html>
